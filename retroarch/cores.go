@@ -23,9 +23,9 @@ var buildbotBaseURL = constants.URLBuildbotBase
 // base names. The first entry is the default used for auto-launch; subsequent entries
 // are alternatives offered via the core-selector UI.
 var ExtCoreMap = map[string][]string{
-	// Nintendo – NES
+	// Nintendo – NES / Famicom Disk System
 	".nes": {"nestopia_libretro", "fceumm_libretro", "mesen_libretro"},
-	".fds": {"nestopia_libretro", "fceumm_libretro"},
+	".fds": {"nestopia_libretro", "fceumm_libretro", "mesen_libretro"},
 
 	// Nintendo – SNES
 	".sfc": {"snes9x_libretro", "bsnes_libretro"},

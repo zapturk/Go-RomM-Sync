@@ -20,6 +20,9 @@ func TestCoreMap(t *testing.T) {
 	if CoreMap[".nes"] != "nestopia_libretro" {
 		t.Errorf("Expected nestopia_libretro for .nes")
 	}
+	if CoreMap[".fds"] != "nestopia_libretro" {
+		t.Errorf("Expected nestopia_libretro for .fds, got %s", CoreMap[".fds"])
+	}
 	if CoreMap[".wad"] != "dolphin_libretro" {
 		t.Errorf("Expected dolphin_libretro for .wad, got %s", CoreMap[".wad"])
 	}
@@ -85,6 +88,10 @@ func TestGetCoresForExt(t *testing.T) {
 	if len(arduboyCores) != 1 || arduboyCores[0] != constants.CoreArdens {
 		t.Errorf("Expected [%s] for .arduboy, got %v", constants.CoreArdens, arduboyCores)
 	}
+	fdsCores := GetCoresForExt(".fds")
+	if len(fdsCores) < 3 || fdsCores[0] != "nestopia_libretro" {
+		t.Errorf("Expected at least 3 cores starting with nestopia_libretro for .fds, got %v", fdsCores)
+	}
 }
 
 func TestGetCoresForPlatform(t *testing.T) {
@@ -107,6 +114,10 @@ func TestGetCoresForPlatform(t *testing.T) {
 	arduboyPlatformCores := GetCoresForPlatform("arduboy")
 	if len(arduboyPlatformCores) < 2 || arduboyPlatformCores[0] != constants.CoreArdens {
 		t.Errorf("Expected default core %s for arduboy, got %v", constants.CoreArdens, arduboyPlatformCores)
+	}
+	fdsPlatformCores := GetCoresForPlatform("fds")
+	if len(fdsPlatformCores) < 3 || fdsPlatformCores[0] != "nestopia_libretro" {
+		t.Errorf("Expected at least 3 cores starting with nestopia_libretro for fds, got %v", fdsPlatformCores)
 	}
 }
 
