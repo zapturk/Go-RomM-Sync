@@ -79,6 +79,9 @@ var BiosMap = map[string]BiosInfo{
 	// Atari Lynx
 	"f1870aad570baecdad59eddf14946ca3": {Filename: "lynxboot.img", Platforms: []string{"lynx"}},
 
+	// Famicom Disk System (Nestopia / FCEUmm / Mesen)
+	"ca30b50f880eb660a320674ed365ef7a": {Filename: "disksys.rom", Platforms: []string{"fds", "nes"}},
+
 	// Neo Geo Pocket / Color
 	"4e1f79a299e9009951381394c8e7c10": {Filename: "npbios.bin", Platforms: []string{"ngp"}},
 }

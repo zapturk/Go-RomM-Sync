@@ -911,6 +911,7 @@ var knownRomExtensions = map[string]bool{
 	".gb":   true,
 	".gbc":  true,
 	".nes":  true,
+	".fds":  true,
 	".sfc":  true,
 	".smc":  true,
 	".n64":  true,
